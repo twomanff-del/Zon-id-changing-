@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earning App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #3D8B7A;
+            --light-green: #eef7f5;
+            --dark-text: #333333;
+            --light-text: #888888;
+            --background-color: #F7FCFA;
+            --white: #ffffff;
+            --border-color: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-green);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .mobile-container {
+            width: 100%;
+            max-width: 450px;
+            background-color: var(--background-color);
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 80px; /* Space for bottom nav */
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .page {
+            display: none;
+            padding: 20px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .header .profile-pic {
+            font-size: 36px;
+            margin-right: 15px;
+        }
+
+        .header .user-info h4 {
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+
+        .header .user-info p {
+            font-weight: 500;
+            color: var(--primary-green);
+        }
+        
+        #settings-btn {
+            position: absolute;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            font-size: 24px;
+            color: var(--dark-text);
+            cursor: pointer;
+            display: none; /* Hidden by default */
+        }
+
+        /* General Card Styling */
+        .card {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        h2.section-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--dark-text);
+        }
+
+        /* Home Page */
+        #home-page .welcome-card {
+            background-color: var(--white);
+        }
+        #home-page .welcome-card h3 {
+            font-weight: 600;
+        }
+        #home-page .welcome-card p {
+            color: var(--light-text);
+            margin-bottom: 15px;
+        }
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background-color: var(--primary-green);
+            color: var(--white);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #2c6b5c;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .stats-card {
+            text-align: center;
+        }
+        .stats-card i {
+            font-size: 24px;
+            color: var(--primary-green);
+            margin-bottom: 10px;
+        }
+        .stats-card p {
+            color: var(--light-text);
+            margin-bottom: 5px;
+        }
+        .stats-card h3 {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        /* Earn Page */
+        #earn-page .task-progress {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            color: var(--light-text);
+        }
+        #earn-page .bonus-card {
+            text-align: center;
+            color: var(--light-text);
+            padding: 40px 20px;
+        }
+        
+        /* Withdraw Page */
+        #withdraw-page .balance-display {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        #withdraw-page .balance-display p {
+            color: var(--light-text);
+        }
+        #withdraw-page .balance-display h1 {
+            font-size: 36px;
+            color: var(--primary-green);
+            font-weight: 700;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--dark-text);
+        }
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        /* Profile Page */
+        #profile-page .profile-main-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        #profile-page .profile-pic-large {
+            font-size: 80px;
+            margin-bottom: 10px;
+        }
+        #profile-page .profile-name {
+            font-size: 22px;
+            font-weight: 600;
+        }
+        #profile-page .profile-username {
+            color: var(--light-text);
+            margin-bottom: 20px;
+        }
+        .profile-stats-list .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 10px;
+            border-bottom: 1px solid var(--light-green);
+        }
+        .profile-stats-list .stat-item:last-child {
+            border-bottom: none;
+        }
+        .stat-item span:first-child {
+            color: var(--dark-text);
+        }
+        .stat-item span:last-child {
+            font-weight: 600;
+            color: var(--primary-green);
+        }
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-green);
+            border: 2px solid var(--primary-green);
+        }
+
+        /* Admin Page */
+        #admin-page .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        #admin-page h3 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 450px;
+            height: 70px;
+            background-color: var(--white);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid var(--border-color);
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--light-text);
+            cursor: pointer;
+            text-decoration: none;
+            flex-grow: 1;
+        }
+        .nav-item i {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+        .nav-item.active {
+            color: var(--primary-green);
+        }
+        
+        /* Floating Action Button-like element */
+        .fab-like {
+            position: fixed;
+            bottom: 90px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-green);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 28px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+        }
+
+        /* Simple Toast Notification */
+        #toast {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(0,0,0,0.7);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+        #toast.show {
+            opacity: 1;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="header">
+            <span class="profile-pic">🎉</span>
+            <div class="user-info">
+                <h4 id="header-username">Wacthing Ad</h4>
+                <p id="header-balance">BDT 0.00</p>
+            </div>
+            <i id="settings-btn" class="fas fa-cog"></i>
+        </div>
+
+        <main>
+            <div id="home-page" class="page active">
+                <div class="card welcome-card">
+                    <h3 id="welcome-message"></h3>
+                    <p>A new day brings new opportunities to grow your earnings.</p>
+                    <button id="start-growing-btn" class="btn">
+                        <i class="fas fa-bell"></i> Start Growing
+                    </button>
+                </div>
+                <div class="stats-grid">
+                    <div class="card stats-card">
+                        <i class="fas fa-wallet"></i>
+                        <p>Total Earnings</p>
+                        <h3 id="home-total-earnings">BDT 0.00</h3>
+                    </div>
+                    <div class="card stats-card">
+                        <i class="fas fa-eye"></i>
+                        <p>Ads Watched</p>
+                        <h3 id="home-ads-watched">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div id="earn-page" class="page">
+                <h2 class="section-title">Earning Field</h2>
+                <div class="card">
+                    <h3>Ad Tasks</h3>
+                    <p>Watch ads to cultivate your earnings.</p>
+                    <div class="task-progress">
+                        <span id="ad-completed-count">Completed: 0</span>
+                        <span id="ad-remaining-count">Remaining: 1000</span>
+                    </div>
+                    <button id="watch-ad-btn" class="btn">
+                        <i class="fas fa-play"></i> Watch Ad
+                    </button>
+                </div>
+                <div class="card bonus-card">
+                    <h3>Bonus Tasks</h3>
+                    <p>No bonus tasks available.</p>
+                </div>
+            </div>
+
+            <div id="withdraw-page" class="page">
+                <h2 class="section-title">Harvest Your Earnings</h2>
+                <div class="card">
+                    <div class="balance-display">
+                        <p>Available Balance</p>
+                        <h1 id="withdraw-balance">BDT 0.00</h1>
+                    </div>
+                    <form id="withdraw-form">
+                        <div class="form-group">
+                            <label for="withdrawal-method">Withdrawal Method</label>
+                            <select id="withdrawal-method" class="form-control" required>
+                                </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="withdrawal-amount">Amount</label>
+                            <input type="number" id="withdrawal-amount" class="form-control" placeholder="Enter amount" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="account-number">Account Number</label>
+                            <input type="text" id="account-number" class="form-control" placeholder="Enter your account number" required>
+                        </div>
+                        <button type="submit" class="btn">
+                            <i class="fas fa-paper-plane"></i> Request Withdrawal
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="profile-page" class="page">
+                <h2 class="section-title">Your Profile</h2>
+                 <div class="card profile-main-card">
+                    <span class="profile-pic-large">💐</span>
+                    <h3 id="profile-name" class="profile-name">Profile</h3>
+                    <p id="profile-username" class="profile-username">@riya_0550</p>
+                    <div class="profile-stats-list" style="width: 100%;">
+                        <div class="stat-item">
+                            <span>Balance</span>
+                            <span id="profile-balance">BDT 0.00</span>
+                        </div>
+                         <div class="stat-item">
+                            <span>Total Earnings</span>
+                            <span id="profile-total-earnings">BDT 0.00</span>
+                        </div>
+                         <div class="stat-item">
+                            <span>Ads Watched</span>
+                            <span id="profile-ads-watched">0</span>
+                        </div>
+                         <div class="stat-item">
+                            <span>Total Referrals</span>
+                            <span id="profile-referrals">0</span>
+                        </div>
+                    </div>
+                 </div>
+                 <button class="btn btn-outline">
+                    <i class="fas fa-headset"></i> Contact Developer
+                 </button>
+            </div>
+            
+            <div id="admin-page" class="page">
+                <h2 class="section-title">Admin Control Panel</h2>
+                <div class="card">
+                    <form id="admin-form">
+                        <h3>Task Settings</h3>
+                        <div class="form-group">
+                            <label for="admin-task-limit">Ad Task Limit (per 24h)</label>
+                            <input type="number" id="admin-task-limit" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="admin-task-reward">Ad Task Reward (BDT)</label>
+                            <input type="number" step="0.01" id="admin-task-reward" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="admin-zone-id">Monetag Zone ID</label>
+                            <input type="text" id="admin-zone-id" class="form-control">
+                        </div>
+
+                        <h3>Payout Settings</h3>
+                        <div class="form-group">
+                            <label for="admin-min-payout">Minimum Payout (BDT)</label>
+                            <input type="number" id="admin-min-payout" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="admin-max-payout">Maximum Payout (BDT)</label>
+                            <input type="number" id="admin-max-payout" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="admin-payment-methods">Payment Methods (comma-separated)</label>
+                            <input type="text" id="admin-payment-methods" class="form-control">
+                        </div>
+
+                        <h3>Security</h3>
+                        <div class="form-group">
+                            <label for="admin-password">New Admin Password</label>
+                            <input type="text" id="admin-password" class="form-control" placeholder="Enter new password">
+                        </div>
+                        
+                        <button type="submit" class="btn">Save Settings</button>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+
+        <div class="fab-like">
+            <i class="fas fa-users"></i>
+        </div>
+        
+        <div id="toast"></div>
+
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item active" data-page="home-page">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#" class="nav-item" data-page="earn-page">
+                <i class="fas fa-dollar-sign"></i>
+                <span>Earn</span>
+            </a>
+            <a href="#" class="nav-item" data-page="withdraw-page">
+                <i class="fas fa-tint"></i>
+                <span>Withdraw</span>
+            </a>
+            <a href="#" class="nav-item" data-page="profile-page">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- STATE MANAGEMENT ---
+            let state;
+
+            const defaultState = {
+                user: {
+                    name: "Welcome",
+                    username: "Dear User🎉",
+                    balance: 0.00,
+                    totalEarnings: 0.00,
+                    adsWatchedToday: 0,
+                    totalAdsWatched: 0,
+                    totalReferrals: 0,
+                    lastAdReset: new Date().toISOString()
+                },
+                admin: {
+                    password: "asdfgh",
+                    taskLimit: 1000,
+                    taskReward: 0.30,
+                    minPayout: 20,
+                    maxPayout: 5000, 
+                    zoneId: "9919458",
+                    paymentMethods: ["Bkash", "Recharge"]
+                }
+            };
+            
+            // --- UI ELEMENTS ---
+            const pages = document.querySelectorAll('.page');
+            const navItems = document.querySelectorAll('.nav-item');
+            const settingsBtn = document.getElementById('settings-btn');
+            const watchAdBtn = document.getElementById('watch-ad-btn');
+            const withdrawForm = document.getElementById('withdraw-form');
+            const adminForm = document.getElementById('admin-form');
+            const toast = document.getElementById('toast');
+            const startGrowingBtn = document.getElementById('start-growing-btn');
+
+            // --- MONETAG SDK MANAGEMENT ---
+            let currentZoneId = null;
+            let monetagScript = null;
+
+            function loadMonetagSDK(zoneId) {
+                // Remove existing script if any
+                if (monetagScript) {
+                    monetagScript.remove();
+                }
+                
+                // Create new script element
+                monetagScript = document.createElement('script');
+                monetagScript.src = '//libtl.com/sdk.js';
+                monetagScript.setAttribute('data-zone', zoneId);
+                monetagScript.setAttribute('data-sdk', `show_${zoneId}`);
+                
+                document.head.appendChild(monetagScript);
+                currentZoneId = zoneId;
+                
+                console.log(`Monetag SDK loaded with Zone ID: ${zoneId}`);
+            }
+
+            function showAdUsingMonetag() {
+                const functionName = `show_${currentZoneId}`;
+                
+                // Check if the function exists
+                if (typeof window[functionName] === 'function') {
+                    try {
+                        window[functionName]();
+                        return true;
+                    } catch (error) {
+                        console.error('Error showing ad:', error);
+                        return false;
+                    }
+                } else {
+                    console.error(`Ad function ${functionName} not found`);
+                    return false;
+                }
+            }
+
+            // --- FUNCTIONS ---
+
+            function saveState() {
+                localStorage.setItem('earningAppState', JSON.stringify(state));
+            }
+
+            function loadState() {
+                const savedState = localStorage.getItem('earningAppState');
+                state = savedState ? JSON.parse(savedState) : defaultState;
+                
+                // Load Monetag SDK with current zone ID
+                loadMonetagSDK(state.admin.zoneId);
+            }
+            
+            function showToast(message) {
+                toast.textContent = message;
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+
+            function updateUI() {
+                const formatBDT = (amount) => `BDT ${amount.toFixed(2)}`;
+                document.getElementById('header-balance').textContent = formatBDT(state.user.balance);
+                document.getElementById('welcome-message').textContent = `Welcome, ${state.user.name}!`;
+                document.getElementById('home-total-earnings').textContent = formatBDT(state.user.totalEarnings);
+                document.getElementById('home-ads-watched').textContent = state.user.totalAdsWatched;
+                const remainingAds = state.admin.taskLimit - state.user.adsWatchedToday;
+                document.getElementById('ad-completed-count').textContent = `Completed: ${state.user.adsWatchedToday}`;
+                document.getElementById('ad-remaining-count').textContent = `Remaining: ${Math.max(0, remainingAds)}`;
+                if (remainingAds <= 0) {
+                    watchAdBtn.disabled = true;
+                    watchAdBtn.textContent = 'Limit Reached';
+                    watchAdBtn.style.backgroundColor = '#aaa';
+                } else {
+                    watchAdBtn.disabled = false;
+                    watchAdBtn.innerHTML = '<i class="fas fa-play"></i> Watch Ad';
+                    watchAdBtn.style.backgroundColor = 'var(--primary-green)';
+                }
+                document.getElementById('withdraw-balance').textContent = formatBDT(state.user.balance);
+                const methodSelect = document.getElementById('withdrawal-method');
+                methodSelect.innerHTML = '<option value="" disabled selected>Select a method</option>';
+                state.admin.paymentMethods.forEach(method => {
+                    const option = document.createElement('option');
+                    option.value = method;
+                    option.textContent = method;
+                    methodSelect.appendChild(option);
+                });
+                document.getElementById('withdrawal-amount').placeholder = `Min ${state.admin.minPayout}, Max ${state.admin.maxPayout}`;
+                document.getElementById('profile-name').textContent = state.user.name;
+                document.getElementById('profile-username').textContent = state.user.username;
+                document.getElementById('profile-balance').textContent = formatBDT(state.user.balance);
+                document.getElementById('profile-total-earnings').textContent = formatBDT(state.user.totalEarnings);
+                document.getElementById('profile-ads-watched').textContent = state.user.totalAdsWatched;
+                document.getElementById('profile-referrals').textContent = state.user.totalReferrals;
+            }
+            
+            function navigateTo(pageId) {
+                pages.forEach(page => page.classList.remove('active'));
+                document.getElementById(pageId).classList.add('active');
+                navItems.forEach(item => {
+                    item.classList.toggle('active', item.dataset.page === pageId);
+                });
+                settingsBtn.style.display = (pageId === 'profile-page') ? 'block' : 'none';
+            }
+
+            function checkAdReset() {
+                const lastReset = new Date(state.user.lastAdReset);
+                const now = new Date();
+                const hoursDiff = (now - lastReset) / (1000 * 60 * 60);
+                if (hoursDiff >= 24) {
+                    state.user.adsWatchedToday = 0;
+                    state.user.lastAdReset = now.toISOString();
+                    saveState();
+                }
+            }
+            
+            // --- AD LOGIC WITH DYNAMIC ZONE ID ---
+            function triggerAdAndReward() {
+                // Check if the SDK function is available
+                const functionName = `show_${currentZoneId}`;
+                if (typeof window[functionName] !== 'function') {
+                    showToast("Ad system is not ready. Please try again later.");
+                    return;
+                }
+
+                // Show the ad using Monetag SDK
+                const adSuccess = showAdUsingMonetag();
+                
+                if (adSuccess) {
+                    // Grant the reward immediately
+                    state.user.adsWatchedToday++;
+                    state.user.totalAdsWatched++;
+                    state.user.balance += state.admin.taskReward;
+                    state.user.totalEarnings += state.admin.taskReward;
+                    
+                    saveState();
+                    updateUI();
+                    showToast("Reward added! Please check the ad.");
+                } else {
+                    showToast("Error loading ad. Please try again.");
+                }
+            }
+
+            // --- EVENT LISTENERS ---
+
+            navItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    navigateTo(item.dataset.page);
+                });
+            });
+
+            startGrowingBtn.addEventListener('click', () => navigateTo('earn-page'));
+
+            settingsBtn.addEventListener('click', () => {
+                const password = prompt("Enter Admin Password:");
+                if (password === state.admin.password) {
+                    document.getElementById('admin-task-limit').value = state.admin.taskLimit;
+                    document.getElementById('admin-task-reward').value = state.admin.taskReward;
+                    document.getElementById('admin-zone-id').value = state.admin.zoneId;
+                    document.getElementById('admin-min-payout').value = state.admin.minPayout;
+                    document.getElementById('admin-max-payout').value = state.admin.maxPayout;
+                    document.getElementById('admin-payment-methods').value = state.admin.paymentMethods.join(', ');
+                    document.getElementById('admin-password').value = '';
+                    navigateTo('admin-page');
+                } else if (password !== null) {
+                    alert("Incorrect Password!");
+                }
+            });
+
+            watchAdBtn.addEventListener('click', () => {
+                if (state.user.adsWatchedToday < state.admin.taskLimit) {
+                   triggerAdAndReward();
+                } else {
+                    showToast("You have reached your daily limit.");
+                }
+            });
+
+            withdrawForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const amount = parseFloat(document.getElementById('withdrawal-amount').value);
+                if (isNaN(amount) || amount <= 0 || !document.getElementById('withdrawal-method').value || !document.getElementById('account-number').value) {
+                    showToast("Please fill all fields correctly."); return;
+                }
+                if (amount < state.admin.minPayout) {
+                    showToast(`Minimum withdrawal is BDT ${state.admin.minPayout}.`); return;
+                }
+                if (amount > state.admin.maxPayout) {
+                    showToast(`Maximum withdrawal is BDT ${state.admin.maxPayout}.`); return;
+                }
+                if (amount > state.user.balance) {
+                    showToast("Insufficient balance."); return;
+                }
+                state.user.balance -= amount;
+                saveState();
+                updateUI();
+                showToast("Withdrawal request submitted successfully!");
+                withdrawForm.reset();
+            });
+            
+            adminForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                try {
+                    const oldZoneId = state.admin.zoneId;
+                    const newZoneId = document.getElementById('admin-zone-id').value;
+                    
+                    state.admin.taskLimit = parseInt(document.getElementById('admin-task-limit').value);
+                    state.admin.taskReward = parseFloat(document.getElementById('admin-task-reward').value);
+                    state.admin.zoneId = newZoneId;
+                    state.admin.minPayout = parseFloat(document.getElementById('admin-min-payout').value);
+                    state.admin.maxPayout = parseFloat(document.getElementById('admin-max-payout').value);
+                    const methods = document.getElementById('admin-payment-methods').value;
+                    state.admin.paymentMethods = methods.split(',').map(m => m.trim()).filter(m => m);
+                    const newPassword = document.getElementById('admin-password').value;
+                    if (newPassword) state.admin.password = newPassword;
+                    
+                    saveState();
+                    
+                    // Reload Monetag SDK if zone ID changed
+                    if (oldZoneId !== newZoneId) {
+                        loadMonetagSDK(newZoneId);
+                        showToast("Admin settings saved! Ad system updated.");
+                    } else {
+                        showToast("Admin settings saved!");
+                    }
+                    
+                    navigateTo('home-page');
+                    updateUI();
+                } catch (error) {
+                    showToast("Error saving settings. Check your inputs.");
+                }
+            });
+
+            // --- INITIALIZATION ---
+            function init() {
+                loadState();
+                checkAdReset();
+                updateUI();
+            }
+
+            init();
+        });
+    </script>
+</body>
+</html>
